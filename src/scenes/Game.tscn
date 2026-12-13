@@ -98,6 +98,7 @@ animations = [{
 [node name="Game" type="Node2D" unique_id=757342208]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=307380395]
+top_level = true
 sprite_frames = SubResource("SpriteFrames_4ixhs")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2004680853]
