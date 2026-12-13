@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://cf6gf20e0a2it" path="res://assets/sounds/origami_fold-03.mp3" id="3_vph6q"]
 [ext_resource type="AudioStream" uid="uid://bv030op18b8ru" path="res://assets/sounds/origami_fold-04.mp3" id="4_i36gu"]
 [ext_resource type="Script" uid="uid://dv5o0xrio6oy3" path="res://src/ui/fold_button.gd" id="5_yejug"]
+[ext_resource type="Theme" uid="uid://bkdhtjpvqj8eb" path="res://assets/themes/counter.tres" id="7_i36gu"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cjkof"]
 random_pitch = 1.1553527
@@ -77,8 +78,8 @@ theme_override_constants/margin_bottom = 32
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
+theme = ExtResource("7_i36gu")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 26
 text = "# cranes"
 horizontal_alignment = 2
 
@@ -86,8 +87,8 @@ horizontal_alignment = 2
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
+theme = ExtResource("7_i36gu")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 26
 text = "# clicks"
 
 [connection signal="pressed" from="MarginContainer/FoldButton" to="MarginContainer/FoldButton" method="_on_pressed"]
