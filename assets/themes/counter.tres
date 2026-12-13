@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://bkdhtjpvqj8eb"]
 
-[ext_resource type="FontFile" uid="uid://dvhoqyi7y2511" path="res://assets/fonts/No cursive allowed.otf" id="1_r2bo1"]
+[ext_resource type="FontFile" uid="uid://dmyh6y36p3s4s" path="res://assets/fonts/ReenieBeanie.ttf" id="1_r2bo1"]
 
 [resource]
 default_font = ExtResource("1_r2bo1")

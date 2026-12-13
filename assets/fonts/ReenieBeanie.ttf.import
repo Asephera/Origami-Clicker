@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://dvhoqyi7y2511"
-path="res://.godot/imported/No cursive allowed.otf-06a8d190abfb47cc698e645209dbb138.fontdata"
+uid="uid://dmyh6y36p3s4s"
+path="res://.godot/imported/ReenieBeanie.ttf-b23d2c32826270480781c2d1eebcf945.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/No cursive allowed.otf"
-dest_files=["res://.godot/imported/No cursive allowed.otf-06a8d190abfb47cc698e645209dbb138.fontdata"]
+source_file="res://assets/fonts/ReenieBeanie.ttf"
+dest_files=["res://.godot/imported/ReenieBeanie.ttf-b23d2c32826270480781c2d1eebcf945.fontdata"]
 
 [params]
 
