@@ -1,5 +1,37 @@
 [gd_scene format=3 uid="uid://c321cn4w76qq1"]
 
+[ext_resource type="AudioStream" uid="uid://d1fse37tmd164" path="res://assets/sounds/origami_fold-01.mp3" id="1_2mynw"]
+[ext_resource type="AudioStream" uid="uid://cqap7efn4pt0u" path="res://assets/sounds/origami_fold-02.mp3" id="2_yejug"]
+[ext_resource type="AudioStream" uid="uid://cf6gf20e0a2it" path="res://assets/sounds/origami_fold-03.mp3" id="3_vph6q"]
+[ext_resource type="AudioStream" uid="uid://bv030op18b8ru" path="res://assets/sounds/origami_fold-04.mp3" id="4_i36gu"]
+[ext_resource type="Script" uid="uid://dv5o0xrio6oy3" path="res://src/ui/fold_button.gd" id="5_yejug"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cjkof"]
+random_pitch = 1.1553527
+streams_count = 4
+stream_0/stream = ExtResource("1_2mynw")
+stream_1/stream = ExtResource("2_yejug")
+stream_2/stream = ExtResource("3_vph6q")
+stream_3/stream = ExtResource("4_i36gu")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5bgfh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vph6q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yejug"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7bdat"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wk23g"]
+
+[sub_resource type="Theme" id="Theme_pg8q0"]
+Button/sounds/pressed_sound = SubResource("AudioStreamRandomizer_cjkof")
+Button/styles/disabled = SubResource("StyleBoxEmpty_5bgfh")
+Button/styles/focus = SubResource("StyleBoxEmpty_vph6q")
+Button/styles/hover = SubResource("StyleBoxEmpty_yejug")
+Button/styles/normal = SubResource("StyleBoxEmpty_7bdat")
+Button/styles/pressed = SubResource("StyleBoxEmpty_wk23g")
+
 [node name="HUD" type="Control" unique_id=793820976]
 layout_mode = 3
 anchors_preset = 15
@@ -15,3 +47,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="FoldButton" type="Button" parent="MarginContainer" unique_id=1461811330]
+layout_mode = 2
+mouse_filter = 1
+theme = SubResource("Theme_pg8q0")
+script = ExtResource("5_yejug")
+
+[connection signal="pressed" from="MarginContainer/FoldButton" to="MarginContainer/FoldButton" method="_on_pressed"]
