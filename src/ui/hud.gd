@@ -6,7 +6,7 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	update_counters()
-	SignalBus.fold.connect(update_counters)
+	SignalBus.folded.connect(update_counters)
 
 func update_counters() -> void:
 	crane_counter.text = str(Global.num_of_cranes) + " cranes"

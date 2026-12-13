@@ -19,3 +19,4 @@ func fold_paper() -> void:
 		frame = 0
 	
 	origami_sprite.frame = frame
+	SignalBus.emit_signal("folded")

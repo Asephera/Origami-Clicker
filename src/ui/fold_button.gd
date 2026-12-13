@@ -5,3 +5,4 @@ extends Button
 
 func _on_pressed() -> void:
 	SignalBus.emit_signal("fold")
+	print("click")
