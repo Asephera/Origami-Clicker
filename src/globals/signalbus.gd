@@ -1,1 +1,2 @@
 signal win()
+signal fold

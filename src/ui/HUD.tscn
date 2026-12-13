@@ -14,8 +14,23 @@ stream_1/stream = ExtResource("2_yejug")
 stream_2/stream = ExtResource("3_vph6q")
 stream_3/stream = ExtResource("4_i36gu")
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5bgfh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vph6q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yejug"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7bdat"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wk23g"]
+
 [sub_resource type="Theme" id="Theme_pg8q0"]
 Button/sounds/pressed_sound = SubResource("AudioStreamRandomizer_cjkof")
+Button/styles/disabled = SubResource("StyleBoxEmpty_5bgfh")
+Button/styles/focus = SubResource("StyleBoxEmpty_vph6q")
+Button/styles/hover = SubResource("StyleBoxEmpty_yejug")
+Button/styles/normal = SubResource("StyleBoxEmpty_7bdat")
+Button/styles/pressed = SubResource("StyleBoxEmpty_wk23g")
 
 [node name="HUD" type="Control" unique_id=793820976]
 layout_mode = 3
@@ -24,15 +39,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1857942164]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 1, 1, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=877297768]
 layout_mode = 1
@@ -51,3 +57,5 @@ layout_mode = 2
 mouse_filter = 1
 theme = SubResource("Theme_pg8q0")
 script = ExtResource("5_yejug")
+
+[connection signal="pressed" from="MarginContainer/FoldButton" to="MarginContainer/FoldButton" method="_on_pressed"]
