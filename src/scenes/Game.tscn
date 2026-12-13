@@ -2,104 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://bjnkrc6ylelkn" path="res://assets/textures/origami crane downsizing.png" id="1_7bdat"]
 [ext_resource type="PackedScene" uid="uid://c321cn4w76qq1" path="res://src/ui/HUD.tscn" id="1_mmm3n"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wk23g"]
-atlas = ExtResource("1_7bdat")
-region = Rect2(0, 0, 165, 166)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5bgfh"]
-atlas = ExtResource("1_7bdat")
-region = Rect2(165, 0, 165, 166)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2er44"]
-atlas = ExtResource("1_7bdat")
-region = Rect2(330, 0, 165, 166)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hl6w7"]
-atlas = ExtResource("1_7bdat")
-region = Rect2(495, 0, 165, 166)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qdiym"]
-atlas = ExtResource("1_7bdat")
-region = Rect2(660, 0, 165, 166)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k0rgm"]
-atlas = ExtResource("1_7bdat")
-region = Rect2(825, 0, 165, 166)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_svsuq"]
-atlas = ExtResource("1_7bdat")
-region = Rect2(990, 0, 165, 166)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mfuje"]
-atlas = ExtResource("1_7bdat")
-region = Rect2(1155, 0, 165, 166)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6gmvk"]
-atlas = ExtResource("1_7bdat")
-region = Rect2(1320, 0, 165, 166)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1i8m5"]
-atlas = ExtResource("1_7bdat")
-region = Rect2(1485, 0, 165, 166)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vx1i6"]
-atlas = ExtResource("1_7bdat")
-region = Rect2(1650, 0, 165, 166)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u1hi4"]
-atlas = ExtResource("1_7bdat")
-region = Rect2(1815, 0, 165, 166)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_4ixhs"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wk23g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5bgfh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2er44")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hl6w7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qdiym")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_k0rgm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_svsuq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mfuje")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6gmvk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1i8m5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vx1i6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u1hi4")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="Script" uid="uid://dhw6l6jbxleq7" path="res://src/scenes/game.gd" id="1_wk23g"]
 
 [node name="Game" type="Node2D" unique_id=757342208]
+script = ExtResource("1_wk23g")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=307380395]
-top_level = true
-sprite_frames = SubResource("SpriteFrames_4ixhs")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=787120094]
+texture = ExtResource("1_7bdat")
+hframes = 12
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2004680853]
 

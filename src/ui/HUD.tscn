@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c321cn4w76qq1"]
 
 [ext_resource type="AudioStream" uid="uid://d1fse37tmd164" path="res://assets/sounds/origami_fold-01.mp3" id="1_2mynw"]
+[ext_resource type="Script" uid="uid://sqp8yg3jh657" path="res://src/ui/hud.gd" id="1_vph6q"]
 [ext_resource type="AudioStream" uid="uid://cqap7efn4pt0u" path="res://assets/sounds/origami_fold-02.mp3" id="2_yejug"]
 [ext_resource type="AudioStream" uid="uid://cf6gf20e0a2it" path="res://assets/sounds/origami_fold-03.mp3" id="3_vph6q"]
 [ext_resource type="AudioStream" uid="uid://bv030op18b8ru" path="res://assets/sounds/origami_fold-04.mp3" id="4_i36gu"]
@@ -39,6 +40,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_vph6q")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=877297768]
 layout_mode = 1
@@ -57,5 +59,34 @@ layout_mode = 2
 mouse_filter = 1
 theme = SubResource("Theme_pg8q0")
 script = ExtResource("5_yejug")
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1097912087]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 32
+
+[node name="CraneCounter" type="Label" parent="MarginContainer2" unique_id=695776450]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "# cranes"
+horizontal_alignment = 2
+
+[node name="ClickCounter" type="Label" parent="MarginContainer2" unique_id=2102855176]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "# clicks"
 
 [connection signal="pressed" from="MarginContainer/FoldButton" to="MarginContainer/FoldButton" method="_on_pressed"]
