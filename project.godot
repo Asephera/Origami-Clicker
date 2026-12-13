@@ -11,8 +11,14 @@ config_version=5
 [application]
 
 config/name="Paper Crane"
+run/main_scene="uid://c8sb15q7xqh0g"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://djihke1idlv2h"
+SignalBus="*uid://dhb7eueu6kcrj"
 
 [display]
 
