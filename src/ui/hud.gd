@@ -54,8 +54,10 @@ func update_counters() -> void:
 func update_available_upgrades() -> void:
 	upgrade_crane_amount_button.disabled = false
 	double_fold_button.disabled = false
-	space_bar_fold_button.disabled = false
-	right_click_fold_button.disabled = false
+	if (!Global.is_space_bar_unlocked):
+		space_bar_fold_button.disabled = false
+	if (!Global.is_right_click_unlocked):
+		right_click_fold_button.disabled = false
 	
 	var crane_total = Global.num_of_cranes_made 
 	
@@ -97,6 +99,7 @@ func _on_double_fold_button_pressed() -> void:
 			Global.extra_fold_chance = 1.0
 		
 		fold_upgrades_purchased += 1
+		upgrade_double_fold_amount_cost += fold_upgrades_purchased * 10
 		update_counters_and_labels()
 
 func _on_space_bar_fold_button_pressed() -> void:

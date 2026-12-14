@@ -2,9 +2,13 @@ extends Node2D
 
 @export var debug : bool = false
 
+@onready var background_music: AudioStreamPlayer = $BackgroundMusic
+
 const CRANE = preload("uid://biiajwfxloyii")
 
 func _ready() -> void:
+	background_music.play()
+	
 	SignalBus.fold.connect(click)
 	SignalBus.add_crane.connect(add_crane)
 	
@@ -21,3 +25,7 @@ func _input(event: InputEvent) -> void:
 
 func add_crane() -> void:
 	add_child(CRANE.instantiate())
+
+
+func _on_background_music_finished() -> void:
+	background_music.play()
