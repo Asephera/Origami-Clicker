@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://sqp8yg3jh657" path="res://src/ui/hud.gd" id="1_vph6q"]
 [ext_resource type="Theme" uid="uid://cupd51e0au34p" path="res://assets/themes/fold_button.tres" id="2_fonul"]
+[ext_resource type="VideoStream" uid="uid://dp0gq6y2mvje3" path="res://assets/visuals/explosion_2.ogv" id="2_x4vud"]
 [ext_resource type="Script" uid="uid://jlevfrbcem57" path="res://src/ui/upgrade_menu.gd" id="5_i36gu"]
 [ext_resource type="Texture2D" uid="uid://buduq4baysb46" path="res://assets/textures/origami crane SHOP.png" id="5_vph6q"]
 [ext_resource type="Script" uid="uid://dv5o0xrio6oy3" path="res://src/ui/fold_button.gd" id="5_yejug"]
@@ -9,6 +10,8 @@
 [ext_resource type="AudioStream" uid="uid://cqwytbqvap6ou" path="res://assets/sounds/barr sounds-01.mp3" id="7_qdtbm"]
 [ext_resource type="AudioStream" uid="uid://bls6x1quoehpi" path="res://assets/sounds/barr sounds-03.mp3" id="8_qdtbm"]
 [ext_resource type="AudioStream" uid="uid://xw48uwf7iu32" path="res://assets/sounds/barr sounds-04.mp3" id="9_v6g4i"]
+[ext_resource type="VideoStream" uid="uid://pkacyd7l1376" path="res://assets/visuals/explosion_1.ogv" id="10_addrw"]
+[ext_resource type="Material" uid="uid://vcmptgrsbt11" path="res://assets/shaders/chromakey_black.tres" id="11_x4vud"]
 
 [sub_resource type="AudioStream" id="AudioStream_v6g4i"]
 
@@ -73,6 +76,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_vph6q")
+crane_explosion_ogv = ExtResource("2_x4vud")
+chromakey_black = ExtResource("11_x4vud")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=877297768]
 layout_mode = 1
@@ -276,6 +281,27 @@ autowrap_mode = 3
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="UpgradeMenu" unique_id=2138334474]
 stream = SubResource("AudioStreamRandomizer_vph6q")
 bus = &"Voices"
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=2030447814]
+material = ExtResource("11_x4vud")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stream = ExtResource("10_addrw")
+
+[node name="MouseKiller" type="MarginContainer" parent="." unique_id=1053630067]
+z_index = 4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
 
 [connection signal="pressed" from="MarginContainer/FoldButton" to="MarginContainer/FoldButton" method="_on_pressed"]
 [connection signal="pressed" from="MarginContainer2/UpgradesButton" to="." method="_on_upgrades_button_pressed"]
