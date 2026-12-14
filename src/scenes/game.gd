@@ -6,6 +6,7 @@ const CRANE = preload("uid://biiajwfxloyii")
 
 func _ready() -> void:
 	SignalBus.fold.connect(click)
+	SignalBus.add_crane.connect(add_crane)
 
 func click() -> void:
 	Global.num_of_clicks += 1

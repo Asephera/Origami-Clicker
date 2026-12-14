@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://sqp8yg3jh657" path="res://src/ui/hud.gd" id="1_vph6q"]
 [ext_resource type="Theme" uid="uid://cupd51e0au34p" path="res://assets/themes/fold_button.tres" id="2_fonul"]
+[ext_resource type="Texture2D" uid="uid://buduq4baysb46" path="res://assets/textures/origami crane SHOP.png" id="5_vph6q"]
 [ext_resource type="Script" uid="uid://dv5o0xrio6oy3" path="res://src/ui/fold_button.gd" id="5_yejug"]
 [ext_resource type="Theme" uid="uid://bkdhtjpvqj8eb" path="res://assets/themes/counter.tres" id="7_i36gu"]
 
@@ -78,7 +79,6 @@ theme_override_font_sizes/font_size = 106
 text = "Shop"
 
 [node name="UpgradeMenu" type="MarginContainer" parent="." unique_id=1104549992]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -90,11 +90,27 @@ grow_vertical = 2
 layout_mode = 2
 color = Color(1, 0.6373142, 0.49017674, 1)
 
+[node name="TextureRect" type="TextureRect" parent="UpgradeMenu" unique_id=600234583]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-373.455, 0)
+offset_transform_scale = Vector2(0.87, 0.87)
+texture = ExtResource("5_vph6q")
+
+[node name="MarginContainer2" type="MarginContainer" parent="UpgradeMenu" unique_id=549377859]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 728
+
+[node name="ColorRect" type="ColorRect" parent="UpgradeMenu/MarginContainer2" unique_id=1749559835]
+layout_mode = 2
+color = Color(0, 0, 0, 0.21176471)
+
 [node name="MarginContainer" type="MarginContainer" parent="UpgradeMenu" unique_id=76475141]
 layout_mode = 2
-theme_override_constants/margin_left = 425
+theme_override_constants/margin_left = 769
 theme_override_constants/margin_top = 32
-theme_override_constants/margin_right = 425
+theme_override_constants/margin_right = 49
 theme_override_constants/margin_bottom = 32
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UpgradeMenu/MarginContainer" unique_id=1441040153]
@@ -102,33 +118,26 @@ layout_mode = 2
 theme_override_constants/separation = 45
 alignment = 1
 
-[node name="UpgradeButton" type="Button" parent="UpgradeMenu/MarginContainer/VBoxContainer" unique_id=743710611]
+[node name="UpgradeCraneAmount" type="Button" parent="UpgradeMenu/MarginContainer/VBoxContainer" unique_id=743710611]
 custom_minimum_size = Vector2(0, 66.215)
 layout_mode = 2
 theme = ExtResource("7_i36gu")
 theme_override_font_sizes/font_size = 52
-text = "Upgrade 1"
+text = "+1 crane  (10)"
 
-[node name="UpgradeButton2" type="Button" parent="UpgradeMenu/MarginContainer/VBoxContainer" unique_id=687353657]
+[node name="UpgradeButton" type="Button" parent="UpgradeMenu/MarginContainer/VBoxContainer" unique_id=1951949337]
 custom_minimum_size = Vector2(0, 66.215)
 layout_mode = 2
 theme = ExtResource("7_i36gu")
 theme_override_font_sizes/font_size = 52
-text = "Upgrade 2"
+text = "Upgrade :3"
 
-[node name="UpgradeButton3" type="Button" parent="UpgradeMenu/MarginContainer/VBoxContainer" unique_id=2112133438]
+[node name="ExplodeEverything" type="Button" parent="UpgradeMenu/MarginContainer/VBoxContainer" unique_id=687353657]
 custom_minimum_size = Vector2(0, 66.215)
 layout_mode = 2
 theme = ExtResource("7_i36gu")
 theme_override_font_sizes/font_size = 52
-text = "Upgrade 3"
-
-[node name="UpgradeButton4" type="Button" parent="UpgradeMenu/MarginContainer/VBoxContainer" unique_id=1951949337]
-custom_minimum_size = Vector2(0, 66.215)
-layout_mode = 2
-theme = ExtResource("7_i36gu")
-theme_override_font_sizes/font_size = 52
-text = "Upgrade 4"
+text = "Literally Blow Up (1000)"
 
 [node name="Label" type="Label" parent="UpgradeMenu/MarginContainer/VBoxContainer" unique_id=1119366740]
 layout_mode = 2
@@ -143,4 +152,5 @@ text = "Back"
 
 [connection signal="pressed" from="MarginContainer/FoldButton" to="MarginContainer/FoldButton" method="_on_pressed"]
 [connection signal="pressed" from="MarginContainer2/UpgradesButton" to="." method="_on_upgrades_button_pressed"]
+[connection signal="pressed" from="UpgradeMenu/MarginContainer/VBoxContainer/UpgradeCraneAmount" to="." method="_on_upgrade_crane_amount_pressed"]
 [connection signal="pressed" from="UpgradeMenu/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
