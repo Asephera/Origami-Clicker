@@ -8,6 +8,7 @@ size = Vector2(286, 288)
 
 [node name="Crane" type="Node2D" unique_id=263591314]
 script = ExtResource("1_d7wn0")
+force_multiplier = 10.0
 
 [node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1499461965]
 mass = 0.068

@@ -16,7 +16,7 @@ func _ready() -> void:
 func fold_paper() -> void:
 	frame += 1
 	if frame >= total_frames:
-		Global.num_of_cranes += 1
+		Global.num_of_cranes_made += 1
 		frame = 0
 	sprite_2d.frame = frame
 	
