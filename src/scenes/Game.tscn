@@ -1,16 +1,13 @@
 [gd_scene format=3 uid="uid://c8sb15q7xqh0g"]
 
-[ext_resource type="Texture2D" uid="uid://bjnkrc6ylelkn" path="res://assets/textures/origami crane downsizing.png" id="1_7bdat"]
 [ext_resource type="PackedScene" uid="uid://c321cn4w76qq1" path="res://src/ui/HUD.tscn" id="1_mmm3n"]
 [ext_resource type="Script" uid="uid://dhw6l6jbxleq7" path="res://src/scenes/game.gd" id="1_wk23g"]
+[ext_resource type="PackedScene" uid="uid://biiajwfxloyii" path="res://src/scenes/objects/crane.tscn" id="2_wk23g"]
 
 [node name="Game" type="Node2D" unique_id=757342208]
 script = ExtResource("1_wk23g")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=787120094]
-scale = Vector2(2, 2)
-texture = ExtResource("1_7bdat")
-hframes = 12
+[node name="Crane" parent="." unique_id=263591314 instance=ExtResource("2_wk23g")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2004680853]
 
