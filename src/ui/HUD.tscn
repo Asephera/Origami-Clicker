@@ -125,7 +125,14 @@ theme = ExtResource("7_i36gu")
 theme_override_font_sizes/font_size = 52
 text = "+1 crane  (10)"
 
-[node name="UpgradeButton" type="Button" parent="UpgradeMenu/MarginContainer/VBoxContainer" unique_id=1951949337]
+[node name="DoubleFoldButton" type="Button" parent="UpgradeMenu/MarginContainer/VBoxContainer" unique_id=1951949337]
+custom_minimum_size = Vector2(0, 66.215)
+layout_mode = 2
+theme = ExtResource("7_i36gu")
+theme_override_font_sizes/font_size = 52
+text = "extra fold mult  (50)"
+
+[node name="UpgradeButton2" type="Button" parent="UpgradeMenu/MarginContainer/VBoxContainer" unique_id=1313416397]
 custom_minimum_size = Vector2(0, 66.215)
 layout_mode = 2
 theme = ExtResource("7_i36gu")
@@ -153,4 +160,5 @@ text = "Back"
 [connection signal="pressed" from="MarginContainer/FoldButton" to="MarginContainer/FoldButton" method="_on_pressed"]
 [connection signal="pressed" from="MarginContainer2/UpgradesButton" to="." method="_on_upgrades_button_pressed"]
 [connection signal="pressed" from="UpgradeMenu/MarginContainer/VBoxContainer/UpgradeCraneAmount" to="." method="_on_upgrade_crane_amount_pressed"]
+[connection signal="pressed" from="UpgradeMenu/MarginContainer/VBoxContainer/DoubleFoldButton" to="." method="_on_double_fold_button_pressed"]
 [connection signal="pressed" from="UpgradeMenu/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
