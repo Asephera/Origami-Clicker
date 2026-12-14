@@ -1,0 +1,34 @@
+[gd_resource type="VisualShader" format=3 uid="uid://crmj33rr3bde2"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_dmxjy"]
+output_port_for_preview = 0
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeVectorDistance" id="VisualShaderNodeVectorDistance_aplpb"]
+output_port_for_preview = 0
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_pp7qi"]
+output_port_for_preview = 0
+
+[sub_resource type="VisualShaderNodeSmoothStep" id="VisualShaderNodeSmoothStep_ri3wu"]
+output_port_for_preview = 0
+default_input_values = [0, 0.0, 1, 0.1, 2, 0.5]
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_7cay3"]
+function = 31
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/vertex/0/position = Vector2(1140, -60)
+nodes/vertex/1/node = SubResource("VisualShaderNodeInput_dmxjy")
+nodes/vertex/1/position = Vector2(-360, 40)
+nodes/vertex/3/node = SubResource("VisualShaderNodeVectorDistance_aplpb")
+nodes/vertex/3/position = Vector2(940, 620)
+nodes/vertex/4/node = SubResource("VisualShaderNodeTexture_pp7qi")
+nodes/vertex/4/position = Vector2(20, 140)
+nodes/vertex/6/node = SubResource("VisualShaderNodeSmoothStep_ri3wu")
+nodes/vertex/6/position = Vector2(1240, 500)
+nodes/vertex/7/node = SubResource("VisualShaderNodeFloatFunc_7cay3")
+nodes/vertex/7/position = Vector2(1480, 500)
+nodes/vertex/connections = PackedInt32Array(1, 0, 4, 0, 3, 0, 6, 2, 6, 0, 7, 0, 4, 0, 0, 2, 7, 0, 0, 3)

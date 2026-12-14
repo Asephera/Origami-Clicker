@@ -94,5 +94,8 @@ func _on_right_click_fold_button_pressed() -> void:
 		right_click_fold_button.text = "right click to fold (SOLD)"
 		right_click_fold_button.disabled = true
 
+@onready var video_stream_player: VideoStreamPlayer = $VideoStreamPlayer
+
 func _on_explode_everything_pressed() -> void:
+	video_stream_player.play()
 	pass # Replace with function body.
