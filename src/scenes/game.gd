@@ -7,6 +7,9 @@ const CRANE = preload("uid://biiajwfxloyii")
 func _ready() -> void:
 	SignalBus.fold.connect(click)
 	SignalBus.add_crane.connect(add_crane)
+	
+	if debug:
+		Global.num_of_cranes_made = 100000
 
 func click() -> void:
 	Global.num_of_clicks += 1

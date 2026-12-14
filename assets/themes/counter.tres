@@ -10,7 +10,7 @@ corner_radius_bottom_right = 31
 corner_radius_bottom_left = 31
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i36gu"]
-bg_color = Color(0.9594336, 0.55947167, 0.37432507, 1)
+bg_color = Color(0.8936964, 0.44317648, 0.2132537, 1)
 corner_radius_top_left = 31
 corner_radius_top_right = 31
 corner_radius_bottom_right = 31
