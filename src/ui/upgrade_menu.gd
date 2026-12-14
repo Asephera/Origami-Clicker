@@ -3,11 +3,14 @@ extends MarginContainer
 @export var shopkeep_quips : Array[String]
 @onready var crane_quip: Label = $MarginContainer3/CraneQuips
 @onready var tip_button: Button = $MarginContainer4/TipButton
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
 func _ready() -> void:
 	hide_tip_button()
 
 func update_quip() -> void:
+	audio_stream_player.play()
+	
 	crane_quip.text = shopkeep_quips.pick_random()
 	if crane_quip.text == 'spare change?':
 		tip_button.visible = true

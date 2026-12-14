@@ -6,6 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://buduq4baysb46" path="res://assets/textures/origami crane SHOP.png" id="5_vph6q"]
 [ext_resource type="Script" uid="uid://dv5o0xrio6oy3" path="res://src/ui/fold_button.gd" id="5_yejug"]
 [ext_resource type="Theme" uid="uid://bkdhtjpvqj8eb" path="res://assets/themes/counter.tres" id="7_i36gu"]
+[ext_resource type="AudioStream" uid="uid://cqwytbqvap6ou" path="res://assets/sounds/barr sounds-01.mp3" id="7_qdtbm"]
+[ext_resource type="AudioStream" uid="uid://c1afhitn1yb7s" path="res://assets/sounds/barr sounds-02.mp3" id="8_v6g4i"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vph6q"]
+playback_mode = 1
+streams_count = 2
+stream_0/stream = ExtResource("7_qdtbm")
+stream_1/stream = ExtResource("8_v6g4i")
 
 [node name="HUD" type="Control" unique_id=793820976]
 layout_mode = 3
@@ -187,6 +195,10 @@ theme = ExtResource("7_i36gu")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "<crane speech>"
 autowrap_mode = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="UpgradeMenu" unique_id=2138334474]
+stream = SubResource("AudioStreamRandomizer_vph6q")
+bus = &"Voices"
 
 [connection signal="pressed" from="MarginContainer/FoldButton" to="MarginContainer/FoldButton" method="_on_pressed"]
 [connection signal="pressed" from="MarginContainer2/UpgradesButton" to="." method="_on_upgrades_button_pressed"]
