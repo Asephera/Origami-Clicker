@@ -1,13 +1,15 @@
 [gd_resource type="Theme" format=3 uid="uid://bkdhtjpvqj8eb"]
 
-[ext_resource type="AudioStream" uid="uid://dqtlvaljnblfg" path="res://assets/sounds/select-01.mp3" id="1_5877s"]
+[ext_resource type="AudioStream" uid="uid://8bu5nrwa7vku" path="res://assets/sounds/select-03.mp3" id="1_5877s"]
 [ext_resource type="FontFile" uid="uid://dmyh6y36p3s4s" path="res://assets/fonts/ReenieBeanie.ttf" id="1_r2bo1"]
-[ext_resource type="AudioStream" uid="uid://d0ytvv8va1bp6" path="res://assets/sounds/select-02.mp3" id="2_p8f2n"]
+[ext_resource type="AudioStream" uid="uid://biekq48qfir8y" path="res://assets/sounds/select-04.mp3" id="2_p8f2n"]
+[ext_resource type="AudioStream" uid="uid://d0ytvv8va1bp6" path="res://assets/sounds/select-02.mp3" id="4_2hvnq"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wk23g"]
-streams_count = 2
+streams_count = 3
 stream_0/stream = ExtResource("1_5877s")
 stream_1/stream = ExtResource("2_p8f2n")
+stream_2/stream = ExtResource("4_2hvnq")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_addrw"]
 corner_radius_top_left = 31
@@ -16,21 +18,21 @@ corner_radius_bottom_right = 31
 corner_radius_bottom_left = 31
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdtbm"]
-bg_color = Color(0.90588236, 0.45490196, 0.23137255, 1)
+bg_color = Color(0, 0.83137256, 0.91764706, 1)
 corner_radius_top_left = 31
 corner_radius_top_right = 31
 corner_radius_bottom_right = 31
 corner_radius_bottom_left = 31
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i36gu"]
-bg_color = Color(0.8936964, 0.44317648, 0.2132537, 1)
+bg_color = Color(0, 0.6784314, 0.7490196, 1)
 corner_radius_top_left = 31
 corner_radius_top_right = 31
 corner_radius_bottom_right = 31
 corner_radius_bottom_left = 31
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v6g4i"]
-bg_color = Color(0.718859, 0.32724896, 0.11840708, 1)
+bg_color = Color(0, 0.41960785, 0.46666667, 1)
 corner_radius_top_left = 31
 corner_radius_top_right = 31
 corner_radius_bottom_right = 31
