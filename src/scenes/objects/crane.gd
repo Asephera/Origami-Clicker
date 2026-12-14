@@ -15,6 +15,12 @@ func _ready() -> void:
 	SignalBus.fold.connect(fold_paper)
 	total_frames = sprite_2d.hframes
 	Global.num_of_active_cranes += 1
+	
+	#sprite_2d.self_modulate.lightened(0.8)
+	sprite_2d.self_modulate.r = randf_range(0.4,0.9)
+	sprite_2d.self_modulate.g = randf_range(0.2,0.5)
+	sprite_2d.self_modulate.b = randf_range(0.3,0.6)
+	sprite_2d.self_modulate.lightened(1)
 
 func fold_paper() -> void:
 	frame += 1
