@@ -50,13 +50,16 @@ func update_counters() -> void:
 	crane_counter.text = str(Global.num_of_cranes_made) + " cranes"
 	click_counter.text = str(Global.num_of_clicks) + " folds"
 
+func hide_shop() -> void:
+	upgrade_menu.visible = false
+	upgrade_menu.hide_tip_button()
+
 func _on_upgrades_button_pressed() -> void:
 	upgrade_menu.visible = true
 	upgrade_menu.update_quip()
 
 func _on_back_button_pressed() -> void:
-	upgrade_menu.visible = false
-	upgrade_menu.hide_tip_button()
+	hide_shop()
 
 func _on_upgrade_crane_amount_pressed() -> void:
 	if (Global.num_of_cranes_made >= upgrade_crane_amount_cost):
@@ -98,4 +101,5 @@ func _on_right_click_fold_button_pressed() -> void:
 
 func _on_explode_everything_pressed() -> void:
 	video_stream_player.play()
-	pass # Replace with function body.
+	await get_tree().create_timer(0.25).timeout
+	hide_shop()
