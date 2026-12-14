@@ -3,8 +3,13 @@ extends Control
 @onready var crane_counter: Label = $MarginContainer2/CraneCounter
 @onready var click_counter: Label = $MarginContainer2/ClickCounter
 @onready var upgrade_menu: MarginContainer = $UpgradeMenu
+
+# UPGRADE BUTTONS
 @onready var upgrade_crane_amount_button: Button = $UpgradeMenu/MarginContainer/VBoxContainer/UpgradeCraneAmount
 @onready var double_fold_button: Button = $UpgradeMenu/MarginContainer/VBoxContainer/DoubleFoldButton
+@onready var space_bar_fold_button: Button = $UpgradeMenu/MarginContainer/VBoxContainer/SpaceBarFoldButton
+@onready var right_click_fold_button: Button = $UpgradeMenu/MarginContainer/VBoxContainer/RightClickFoldButton
+@onready var explode_everything_button: Button = $UpgradeMenu/MarginContainer/VBoxContainer/ExplodeEverything
 
 # EXTRA CRANE UPGRADE
 @export var upgrade_crane_amount_cost : int = 5
@@ -14,6 +19,15 @@ var crane_upgrades_purchased : int = 0
 @export var upgrade_double_fold_amount_cost : int = 50
 @export var upgrade_fold_chance_amount : float = 0.05
 var fold_upgrages_purchased : int = 0
+
+# SPACE BAR UPGRADE
+@export var space_bar_unlock_cost : int = 300 
+
+# RIGHT CLICK UPGRADE
+@export var right_click_unlock_cost : int = 2500
+
+# EXPLODE EVERYTHING UPGRADE
+@export var explode_everything_cost : int = 100000
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,6 +42,9 @@ func update_counters_and_labels() -> void:
 func update_shop_labels() -> void:
 	upgrade_crane_amount_button.text = "x" + str(crane_upgrades_purchased + 2) + " cranes  (" + str(upgrade_crane_amount_cost) + ")"
 	double_fold_button.text = "x" + str(fold_upgrages_purchased + 1) + " extra folds  (" + str(upgrade_double_fold_amount_cost) + ")"
+	space_bar_fold_button.text = "space bar to fold (" +  str(space_bar_unlock_cost) + ")"
+	right_click_fold_button.text = "right click to fold (" + str(right_click_unlock_cost) + ")"
+	explode_everything_button.text = "BLOW UP EVERYTHING (" + str(explode_everything_cost) + ")"
 
 func update_counters() -> void:
 	crane_counter.text = str(Global.num_of_cranes_made) + " cranes"
@@ -62,3 +79,20 @@ func _on_double_fold_button_pressed() -> void:
 		
 		fold_upgrages_purchased += 1
 		update_counters_and_labels()
+
+func _on_space_bar_fold_button_pressed() -> void:
+	if (Global.num_of_cranes_made >= space_bar_unlock_cost && !Global.is_space_bar_unlocked):
+		Global.num_of_cranes_made -= space_bar_unlock_cost
+		Global.is_space_bar_unlocked = true
+		space_bar_fold_button.text = "space bar to fold (SOLD)"
+		space_bar_fold_button.disabled = true
+
+func _on_right_click_fold_button_pressed() -> void:
+	if (Global.num_of_cranes_made >= right_click_unlock_cost && !Global.is_right_click_unlocked):
+		Global.num_of_cranes_made -= right_click_unlock_cost
+		Global.is_right_click_unlocked = true
+		right_click_fold_button.text = "right click to fold (SOLD)"
+		right_click_fold_button.disabled = true
+
+func _on_explode_everything_pressed() -> void:
+	pass # Replace with function body.
