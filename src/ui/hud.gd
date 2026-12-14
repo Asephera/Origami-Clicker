@@ -18,7 +18,7 @@ var crane_upgrades_purchased : int = 0
 # EXTRA FOLD UPGRADE
 @export var upgrade_double_fold_amount_cost : int = 50
 @export var upgrade_fold_chance_amount : float = 0.05
-var fold_upgrages_purchased : int = 0
+var fold_upgrades_purchased : int = 0
 
 # SPACE BAR UPGRADE
 @export var space_bar_unlock_cost : int = 300 
@@ -38,10 +38,11 @@ func _ready() -> void:
 func update_counters_and_labels() -> void:
 	update_counters()
 	update_shop_labels()
+	update_available_upgrades()
 
 func update_shop_labels() -> void:
 	upgrade_crane_amount_button.text = "x" + str(crane_upgrades_purchased + 2) + " cranes  (" + str(upgrade_crane_amount_cost) + ")"
-	double_fold_button.text = "x" + str(fold_upgrages_purchased + 1) + " extra folds  (" + str(upgrade_double_fold_amount_cost) + ")"
+	double_fold_button.text = "x" + str(fold_upgrades_purchased + 1) + " extra folds  (" + str(upgrade_double_fold_amount_cost) + ")"
 	space_bar_fold_button.text = "space bar to fold (" +  str(space_bar_unlock_cost) + ")"
 	right_click_fold_button.text = "right click to fold (" + str(right_click_unlock_cost) + ")"
 	explode_everything_button.text = "BLOW UP EVERYTHING (" + str(explode_everything_cost) + ")"
@@ -54,8 +55,26 @@ func hide_shop() -> void:
 	upgrade_menu.visible = false
 	upgrade_menu.hide_tip_button()
 
+func update_available_upgrades() -> void:
+	upgrade_crane_amount_button.disabled = false
+	double_fold_button.disabled = false
+	space_bar_fold_button.disabled = false
+	right_click_fold_button.disabled = false
+	
+	var crane_total = Global.num_of_cranes_made 
+	
+	if (crane_total < upgrade_crane_amount_cost):
+		upgrade_crane_amount_button.disabled = true
+	if (crane_total < upgrade_double_fold_amount_cost):
+		double_fold_button.disabled = true
+	if (crane_total < space_bar_unlock_cost):
+		space_bar_fold_button.disabled = true
+	if (crane_total < right_click_unlock_cost):
+		right_click_fold_button.disabled = true
+
 func _on_upgrades_button_pressed() -> void:
 	upgrade_menu.visible = true
+	update_available_upgrades()
 	upgrade_menu.update_quip()
 
 func _on_back_button_pressed() -> void:
@@ -80,7 +99,7 @@ func _on_double_fold_button_pressed() -> void:
 		else:
 			Global.extra_fold_chance = 1.0
 		
-		fold_upgrages_purchased += 1
+		fold_upgrades_purchased += 1
 		update_counters_and_labels()
 
 func _on_space_bar_fold_button_pressed() -> void:
