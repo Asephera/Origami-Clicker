@@ -3,9 +3,18 @@
 [ext_resource type="PackedScene" uid="uid://c321cn4w76qq1" path="res://src/ui/HUD.tscn" id="1_mmm3n"]
 [ext_resource type="Script" uid="uid://dhw6l6jbxleq7" path="res://src/scenes/game.gd" id="1_wk23g"]
 [ext_resource type="PackedScene" uid="uid://biiajwfxloyii" path="res://src/scenes/objects/crane.tscn" id="2_wk23g"]
+[ext_resource type="AudioStream" uid="uid://deaobeyswrv7e" path="res://assets/sounds/music/I may. I may not sleep at all..mp3" id="4_hl6w7"]
+[ext_resource type="AudioStream" uid="uid://c5nqviext3mu2" path="res://assets/sounds/music/Snowflake.mp3" id="5_qdiym"]
+[ext_resource type="AudioStream" uid="uid://kdxj4ybpftxh" path="res://assets/sounds/music/Home Sweet What Huh.mp3" id="6_k0rgm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wk23g"]
 size = Vector2(1648, 178)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qdiym"]
+streams_count = 3
+stream_0/stream = ExtResource("4_hl6w7")
+stream_1/stream = ExtResource("5_qdiym")
+stream_2/stream = ExtResource("6_k0rgm")
 
 [node name="Game" type="Node2D" unique_id=757342208]
 script = ExtResource("1_wk23g")
@@ -50,3 +59,9 @@ collision_mask = 0
 position = Vector2(-847, -7.404709e-05)
 rotation = -1.5707964
 shape = SubResource("RectangleShape2D_wk23g")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=641976982]
+stream = SubResource("AudioStreamRandomizer_qdiym")
+bus = &"Music"
+
+[connection signal="finished" from="BackgroundMusic" to="." method="_on_background_music_finished"]
