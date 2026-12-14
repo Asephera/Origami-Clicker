@@ -16,6 +16,9 @@ func _ready() -> void:
 	total_frames = sprite_2d.hframes
 	Global.num_of_active_cranes += 1
 	
+	if (randi_range(0, 1) == 1):
+		sprite_2d.flip_h = true
+	
 	#sprite_2d.self_modulate.lightened(0.8)
 	sprite_2d.self_modulate.r = randf_range(0.5,0.9)
 	sprite_2d.self_modulate.g = randf_range(0.5,0.9)
