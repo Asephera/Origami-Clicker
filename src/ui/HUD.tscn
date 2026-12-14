@@ -57,6 +57,7 @@ theme_override_constants/margin_right = 48
 theme_override_constants/margin_bottom = 32
 
 [node name="CraneCounter" type="Label" parent="MarginContainer2" unique_id=695776450]
+z_index = 1
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
