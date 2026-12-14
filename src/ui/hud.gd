@@ -3,6 +3,7 @@ extends Control
 @onready var crane_counter: Label = $MarginContainer2/CraneCounter
 @onready var click_counter: Label = $MarginContainer2/ClickCounter
 @onready var upgrade_menu: MarginContainer = $UpgradeMenu
+@onready var mouse_killer: MarginContainer = $MouseKiller
 
 # UPGRADE BUTTONS
 @onready var upgrade_crane_amount_button: Button = $UpgradeMenu/MarginContainer/VBoxContainer/UpgradeCraneAmount
@@ -29,11 +30,17 @@ var fold_upgrades_purchased : int = 0
 # EXPLODE EVERYTHING UPGRADE
 @export var explode_everything_cost : int = 100000
 
+# Explode Everything vars
+@onready var video_stream_player: VideoStreamPlayer = $VideoStreamPlayer
+@export var crane_explosion_ogv : VideoStreamTheora
+@export var chromakey_black : ShaderMaterial
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	update_counters_and_labels()
 	SignalBus.update_count.connect(update_counters)
 	upgrade_menu.visible = false
+	mouse_killer.mouse_filter = 2
 
 func update_counters_and_labels() -> void:
 	update_counters()
@@ -116,9 +123,14 @@ func _on_right_click_fold_button_pressed() -> void:
 		right_click_fold_button.text = "right click to fold (SOLD)"
 		right_click_fold_button.disabled = true
 
-@onready var video_stream_player: VideoStreamPlayer = $VideoStreamPlayer
-
 func _on_explode_everything_pressed() -> void:
-	video_stream_player.play()
-	await get_tree().create_timer(0.25).timeout
-	hide_shop()
+	if (Global.num_of_cranes_made >= explode_everything_cost):
+		mouse_killer.mouse_filter = 0
+		video_stream_player.play()
+		await get_tree().create_timer(0.25).timeout
+		hide_shop()
+		
+		await video_stream_player.finished
+		for crane in Global.every_crane:
+			crane.die()
+			await get_tree().create_timer(0.2).timeout

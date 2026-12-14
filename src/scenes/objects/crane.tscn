@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bjnkrc6ylelkn" path="res://assets/textures/origami crane downsizing.png" id="1_0eeh8"]
 [ext_resource type="Script" uid="uid://d2maj4i4s0ly3" path="res://src/scenes/objects/crane.gd" id="1_d7wn0"]
+[ext_resource type="Material" uid="uid://vcmptgrsbt11" path="res://assets/shaders/chromakey_black.tres" id="3_37wmm"]
+[ext_resource type="VideoStream" uid="uid://dp0gq6y2mvje3" path="res://assets/visuals/explosion_2.ogv" id="3_kx2ti"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5bgfh"]
 size = Vector2(286, 288)
@@ -24,3 +26,14 @@ hframes = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=2117386531]
 shape = SubResource("RectangleShape2D_5bgfh")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="RigidBody2D" unique_id=1471989770]
+z_index = 2
+material = ExtResource("3_37wmm")
+offset_left = -317.0
+offset_top = -175.0
+offset_right = 323.0
+offset_bottom = 185.0
+mouse_filter = 2
+stream = ExtResource("3_kx2ti")
+volume_db = -5.0

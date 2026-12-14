@@ -5,6 +5,8 @@ var rng : RandomNumberGenerator = RandomNumberGenerator.new()
 var num_of_clicks : int = 0
 var num_of_cranes_made : int = 0
 
+var every_crane : Array[Node2D]
+
 # Upgrades
 var num_of_active_cranes : int = 0
 var extra_fold_amount : int = 0
