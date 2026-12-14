@@ -144,134 +144,6 @@ chromakey_black = ExtResource("11_x4vud")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=738390743]
 libraries/ = SubResource("AnimationLibrary_eyjmv")
 
-[node name="Credits" type="MarginContainer" parent="." unique_id=1614686665]
-visible = false
-z_index = 9
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="EndCredits" type="ColorRect" parent="Credits" unique_id=330380938]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 2
-color = Color(1, 0.98039216, 0.90588236, 1)
-
-[node name="MarginContainer" type="MarginContainer" parent="Credits/EndCredits" unique_id=895711087]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/margin_top = 24
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Credits/EndCredits/MarginContainer" unique_id=1633454717]
-layout_mode = 2
-theme_override_constants/separation = 2
-
-[node name="Label" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=916822107]
-layout_mode = 2
-theme = ExtResource("7_i36gu")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 74
-text = "Credits"
-horizontal_alignment = 1
-
-[node name="Empty" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=1745205448]
-layout_mode = 2
-theme = ExtResource("7_i36gu")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="Label2" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=152900043]
-layout_mode = 2
-theme = ExtResource("7_i36gu")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 46
-text = "Developers:"
-horizontal_alignment = 1
-
-[node name="Label4" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=2092271403]
-layout_mode = 2
-theme = ExtResource("7_i36gu")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 31
-text = "- Asephera
-- Yokaiju  "
-horizontal_alignment = 1
-
-[node name="Empty2" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=1551435486]
-layout_mode = 2
-theme = ExtResource("7_i36gu")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="Label5" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=1684150087]
-layout_mode = 2
-theme = ExtResource("7_i36gu")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 46
-text = "Premade Assets:"
-horizontal_alignment = 1
-
-[node name="Label7" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=1705326499]
-layout_mode = 2
-theme = ExtResource("7_i36gu")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 31
-text = "Catastrophic (Godotshaders.com) - Chroma Key Shader 
-Witencia's Workshop (Youtube.com) - explosion vfx 
-the chosen one (Youtube.com) - explosion vfx "
-horizontal_alignment = 1
-
-[node name="Empty3" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=1994431673]
-layout_mode = 2
-theme = ExtResource("7_i36gu")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-
-[node name="Label6" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=1778853636]
-layout_mode = 2
-theme = ExtResource("7_i36gu")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 46
-text = "Special Thanks:"
-horizontal_alignment = 1
-
-[node name="Label8" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=544954016]
-layout_mode = 2
-theme = ExtResource("7_i36gu")
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 31
-text = "- Adri Noth (OST)
-- Birds, everywhere"
-horizontal_alignment = 1
-
-[node name="MarginContainer" type="MarginContainer" parent="Credits" unique_id=772637429]
-layout_mode = 2
-theme_override_constants/margin_left = 490
-theme_override_constants/margin_top = 28
-theme_override_constants/margin_right = 490
-theme_override_constants/margin_bottom = 42
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Credits/MarginContainer" unique_id=2036169330]
-layout_mode = 2
-alignment = 2
-
-[node name="NewGameButton" type="Button" parent="Credits/MarginContainer/VBoxContainer" unique_id=1029270445]
-modulate = Color(1, 1, 1, 0)
-z_index = 10
-layout_mode = 2
-theme = ExtResource("7_i36gu")
-theme_override_font_sizes/font_size = 51
-text = "New Game"
-
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=877297768]
 layout_mode = 1
 anchors_preset = 15
@@ -498,11 +370,138 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
 
+[node name="Credits" type="MarginContainer" parent="." unique_id=1614686665]
+visible = false
+z_index = 9
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndCredits" type="ColorRect" parent="Credits" unique_id=330380938]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+color = Color(1, 0.98039216, 0.90588236, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="Credits/EndCredits" unique_id=895711087]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Credits/EndCredits/MarginContainer" unique_id=1633454717]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=916822107]
+layout_mode = 2
+theme = ExtResource("7_i36gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 74
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="Empty" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=1745205448]
+layout_mode = 2
+theme = ExtResource("7_i36gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=152900043]
+layout_mode = 2
+theme = ExtResource("7_i36gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 46
+text = "Developers:"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=2092271403]
+layout_mode = 2
+theme = ExtResource("7_i36gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 31
+text = "- Asephera
+- Yokaiju  "
+horizontal_alignment = 1
+
+[node name="Empty2" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=1551435486]
+layout_mode = 2
+theme = ExtResource("7_i36gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=1684150087]
+layout_mode = 2
+theme = ExtResource("7_i36gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 46
+text = "Premade Assets:"
+horizontal_alignment = 1
+
+[node name="Label7" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=1705326499]
+layout_mode = 2
+theme = ExtResource("7_i36gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 31
+text = "Catastrophic (Godotshaders.com) - Chroma Key Shader 
+Witencia's Workshop (Youtube.com) - explosion vfx 
+the chosen one (Youtube.com) - explosion vfx "
+horizontal_alignment = 1
+
+[node name="Empty3" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=1994431673]
+layout_mode = 2
+theme = ExtResource("7_i36gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=1778853636]
+layout_mode = 2
+theme = ExtResource("7_i36gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 46
+text = "Special Thanks:"
+horizontal_alignment = 1
+
+[node name="Label8" type="Label" parent="Credits/EndCredits/MarginContainer/VBoxContainer" unique_id=544954016]
+layout_mode = 2
+theme = ExtResource("7_i36gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 31
+text = "- Adri Noth (OST)
+- Birds, everywhere"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Credits" unique_id=772637429]
+layout_mode = 2
+theme_override_constants/margin_left = 490
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 490
+theme_override_constants/margin_bottom = 42
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Credits/MarginContainer" unique_id=2036169330]
+layout_mode = 2
+alignment = 2
+
+[node name="NewGameButton" type="Button" parent="Credits/MarginContainer/VBoxContainer" unique_id=1029270445]
+modulate = Color(1, 1, 1, 0)
+z_index = 11
+layout_mode = 2
+theme = ExtResource("7_i36gu")
+theme_override_font_sizes/font_size = 51
+text = "New Game"
+
 [node name="CreditsMusic" type="AudioStreamPlayer" parent="." unique_id=404564098]
 stream = ExtResource("13_c7xq3")
 bus = &"Music"
 
-[connection signal="pressed" from="Credits/MarginContainer/VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="MarginContainer/FoldButton" to="MarginContainer/FoldButton" method="_on_pressed"]
 [connection signal="pressed" from="GameUI/UpgradesButton" to="." method="_on_upgrades_button_pressed"]
 [connection signal="pressed" from="UpgradeMenu/MarginContainer/VBoxContainer/UpgradeCraneAmount" to="." method="_on_upgrade_crane_amount_pressed"]
@@ -512,3 +511,4 @@ bus = &"Music"
 [connection signal="pressed" from="UpgradeMenu/MarginContainer/VBoxContainer/ExplodeEverything" to="." method="_on_explode_everything_pressed"]
 [connection signal="pressed" from="UpgradeMenu/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="UpgradeMenu/MarginContainer4/TipButton" to="UpgradeMenu" method="_on_tip_button_pressed"]
+[connection signal="pressed" from="Credits/MarginContainer/VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
