@@ -11,3 +11,9 @@ func _ready() -> void:
 func _on_pressed() -> void:
 	SignalBus.emit_signal("fold")
 	print("click")
+	
+	if (Global.extra_fold_success):
+		for i in Global.extra_fold_amount:
+			SignalBus.emit_signal("fold")
+			#print("EXTRA FOLD #" + str(i) + "!")
+		
