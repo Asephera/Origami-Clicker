@@ -500,6 +500,7 @@ mouse_filter = 0
 
 [node name="CreditsMusic" type="AudioStreamPlayer" parent="." unique_id=404564098]
 stream = ExtResource("13_c7xq3")
+bus = &"Music"
 
 [connection signal="pressed" from="Credits/MarginContainer/VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="MarginContainer/FoldButton" to="MarginContainer/FoldButton" method="_on_pressed"]
