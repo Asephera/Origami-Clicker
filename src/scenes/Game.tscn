@@ -18,7 +18,6 @@ stream_2/stream = ExtResource("6_k0rgm")
 
 [node name="Game" type="Node2D" unique_id=757342208]
 script = ExtResource("1_wk23g")
-debug = true
 
 [node name="Crane" parent="." unique_id=263591314 instance=ExtResource("2_wk23g")]
 

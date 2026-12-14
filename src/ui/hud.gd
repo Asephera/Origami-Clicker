@@ -43,8 +43,10 @@ func update_counters_and_labels() -> void:
 func update_shop_labels() -> void:
 	upgrade_crane_amount_button.text = "x" + str(crane_upgrades_purchased + 2) + " cranes  (" + str(upgrade_crane_amount_cost) + ")"
 	double_fold_button.text = "x" + str(fold_upgrades_purchased + 1) + " extra folds  (" + str(upgrade_double_fold_amount_cost) + ")"
-	space_bar_fold_button.text = "space bar to fold (" +  str(space_bar_unlock_cost) + ")"
-	right_click_fold_button.text = "right click to fold (" + str(right_click_unlock_cost) + ")"
+	if (!Global.is_space_bar_unlocked):
+		space_bar_fold_button.text = "space bar to fold (" +  str(space_bar_unlock_cost) + ")"
+	if (!Global.is_right_click_unlocked):
+		right_click_fold_button.text = "right click to fold (" + str(right_click_unlock_cost) + ")"
 	explode_everything_button.text = "BLOW UP EVERYTHING (" + str(explode_everything_cost) + ")"
 
 func update_counters() -> void:
