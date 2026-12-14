@@ -2,6 +2,12 @@
 
 [ext_resource type="FontFile" uid="uid://dmyh6y36p3s4s" path="res://assets/fonts/ReenieBeanie.ttf" id="1_r2bo1"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_addrw"]
+corner_radius_top_left = 31
+corner_radius_top_right = 31
+corner_radius_bottom_right = 31
+corner_radius_bottom_left = 31
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdtbm"]
 bg_color = Color(0.90588236, 0.45490196, 0.23137255, 1)
 corner_radius_top_left = 31
@@ -25,6 +31,7 @@ corner_radius_bottom_left = 31
 
 [resource]
 default_font = ExtResource("1_r2bo1")
+Button/styles/disabled = SubResource("StyleBoxFlat_addrw")
 Button/styles/hover = SubResource("StyleBoxFlat_qdtbm")
 Button/styles/normal = SubResource("StyleBoxFlat_i36gu")
 Button/styles/pressed = SubResource("StyleBoxFlat_v6g4i")
