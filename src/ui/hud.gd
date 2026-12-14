@@ -26,8 +26,8 @@ func update_counters_and_labels() -> void:
 	update_shop_labels()
 
 func update_shop_labels() -> void:
-	upgrade_crane_amount_button.text = "x" + str(crane_upgrades_purchased + 2) + " crane  (" + str(upgrade_crane_amount_cost) + ")"
-	double_fold_button.text = "x" + str(fold_upgrages_purchased + 1) + " extra fold  (" + str(upgrade_double_fold_amount_cost) + ")"
+	upgrade_crane_amount_button.text = "x" + str(crane_upgrades_purchased + 2) + " cranes  (" + str(upgrade_crane_amount_cost) + ")"
+	double_fold_button.text = "x" + str(fold_upgrages_purchased + 1) + " extra folds  (" + str(upgrade_double_fold_amount_cost) + ")"
 
 func update_counters() -> void:
 	crane_counter.text = str(Global.num_of_cranes_made) + " cranes"
