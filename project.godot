@@ -38,6 +38,10 @@ common/auto_focus_strategy=1
 
 [input]
 
+ui_accept={
+"deadzone": 0.5,
+"events": []
+}
 add_crane={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,
