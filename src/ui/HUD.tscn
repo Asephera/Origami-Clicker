@@ -28,6 +28,7 @@ theme_override_constants/margin_bottom = 100
 
 [node name="FoldButton" type="Button" parent="MarginContainer" unique_id=1461811330]
 layout_mode = 2
+focus_mode = 0
 mouse_filter = 1
 theme = ExtResource("2_fonul")
 script = ExtResource("5_yejug")
