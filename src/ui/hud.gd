@@ -8,6 +8,7 @@ extends Control
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var credits: MarginContainer = $Credits
 @onready var credits_music: AudioStreamPlayer = $CreditsMusic
+@onready var new_game_button: Button = $Credits/MarginContainer/VBoxContainer/NewGameButton
 
 # UPGRADE BUTTONS
 @onready var upgrade_crane_amount_button: Button = $UpgradeMenu/MarginContainer/VBoxContainer/UpgradeCraneAmount
@@ -45,6 +46,7 @@ func _ready() -> void:
 	SignalBus.update_count.connect(update_counters)
 	upgrade_menu.visible = false
 	mouse_killer.mouse_filter = 2
+	new_game_button.disabled = true
 
 func update_counters_and_labels() -> void:
 	update_counters()
@@ -157,6 +159,9 @@ func show_credits() -> void:
 	animation_player.play("fade_in_background")
 	credits.visible = true
 	credits_music.play()
+	await animation_player.animation_finished
+	new_game_button.disabled = false
 
 func _on_new_game_button_pressed() -> void:
+	Global._ready()
 	get_tree().reload_current_scene()
