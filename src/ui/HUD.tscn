@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://sqp8yg3jh657" path="res://src/ui/hud.gd" id="1_vph6q"]
 [ext_resource type="Theme" uid="uid://cupd51e0au34p" path="res://assets/themes/fold_button.tres" id="2_fonul"]
+[ext_resource type="Script" uid="uid://jlevfrbcem57" path="res://src/ui/upgrade_menu.gd" id="5_i36gu"]
 [ext_resource type="Texture2D" uid="uid://buduq4baysb46" path="res://assets/textures/origami crane SHOP.png" id="5_vph6q"]
 [ext_resource type="Script" uid="uid://dv5o0xrio6oy3" path="res://src/ui/fold_button.gd" id="5_yejug"]
 [ext_resource type="Theme" uid="uid://bkdhtjpvqj8eb" path="res://assets/themes/counter.tres" id="7_i36gu"]
@@ -62,7 +63,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 theme = ExtResource("7_i36gu")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "# clicks"
+text = "# folds"
 
 [node name="UpgradesButton" type="Button" parent="MarginContainer2" unique_id=1757697587]
 custom_minimum_size = Vector2(232.11, 114.195)
@@ -85,6 +86,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("5_i36gu")
+shopkeep_quips = Array[String](["Hey babeh, welcome in.", "BARR", "meow.  (?)", "...", "I know where you live.", "bwahhshahah", "*growl*", "barr", "*whistling noises*", "buy something.", "buy something!!!", "BUY SOMETHING!", "pweeeaaseee buy something???", "spare change?"])
 
 [node name="ColorRect" type="ColorRect" parent="UpgradeMenu" unique_id=1108534914]
 layout_mode = 2
@@ -108,6 +111,7 @@ color = Color(0, 0, 0, 0.21176471)
 
 [node name="MarginContainer" type="MarginContainer" parent="UpgradeMenu" unique_id=76475141]
 layout_mode = 2
+mouse_filter = 2
 theme_override_constants/margin_left = 769
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 49
@@ -150,7 +154,42 @@ theme = ExtResource("7_i36gu")
 theme_override_font_sizes/font_size = 52
 text = "Back"
 
+[node name="MarginContainer4" type="MarginContainer" parent="UpgradeMenu" unique_id=1835040856]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 200
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 450
+
+[node name="TipButton" type="Button" parent="UpgradeMenu/MarginContainer4" unique_id=615947802]
+custom_minimum_size = Vector2(250, 66.215)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+mouse_filter = 1
+theme = ExtResource("7_i36gu")
+theme_override_font_sizes/font_size = 52
+text = "tip barr (1)"
+
+[node name="MarginContainer3" type="MarginContainer" parent="UpgradeMenu" unique_id=1862833550]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 420
+theme_override_constants/margin_top = 150
+
+[node name="CraneQuips" type="Label" parent="UpgradeMenu/MarginContainer3" unique_id=954333297]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("7_i36gu")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "<crane speech>"
+autowrap_mode = 3
+
 [connection signal="pressed" from="MarginContainer/FoldButton" to="MarginContainer/FoldButton" method="_on_pressed"]
 [connection signal="pressed" from="MarginContainer2/UpgradesButton" to="." method="_on_upgrades_button_pressed"]
 [connection signal="pressed" from="UpgradeMenu/MarginContainer/VBoxContainer/UpgradeCraneAmount" to="." method="_on_upgrade_crane_amount_pressed"]
 [connection signal="pressed" from="UpgradeMenu/MarginContainer/VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="UpgradeMenu/MarginContainer4/TipButton" to="UpgradeMenu" method="_on_tip_button_pressed"]

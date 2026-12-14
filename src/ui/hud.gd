@@ -16,13 +16,15 @@ func _ready() -> void:
 
 func update_counters() -> void:
 	crane_counter.text = str(Global.num_of_cranes_made) + " cranes"
-	click_counter.text = str(Global.num_of_clicks) + " clicks"
+	click_counter.text = str(Global.num_of_clicks) + " folds"
 
 func _on_upgrades_button_pressed() -> void:
 	upgrade_menu.visible = true
+	upgrade_menu.update_quip()
 
 func _on_back_button_pressed() -> void:
 	upgrade_menu.visible = false
+	upgrade_menu.hide_tip_button()
 
 
 func _on_upgrade_crane_amount_pressed() -> void:
