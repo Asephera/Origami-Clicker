@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://cf6gf20e0a2it" path="res://assets/sounds/origami_fold-03.mp3" id="3_0bmg2"]
 [ext_resource type="AudioStream" uid="uid://bv030op18b8ru" path="res://assets/sounds/origami_fold-04.mp3" id="4_hqk75"]
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cjkof"]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hw63t"]
 random_pitch = 1.1553527
 streams_count = 4
 stream_0/stream = ExtResource("1_058tq")
@@ -24,7 +24,7 @@ stream_3/stream = ExtResource("4_hqk75")
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wk23g"]
 
 [resource]
-Button/sounds/pressed_sound = SubResource("AudioStreamRandomizer_cjkof")
+Button/sounds/pressed_sound = SubResource("AudioStreamRandomizer_hw63t")
 Button/styles/disabled = SubResource("StyleBoxEmpty_5bgfh")
 Button/styles/focus = SubResource("StyleBoxEmpty_vph6q")
 Button/styles/hover = SubResource("StyleBoxEmpty_yejug")
