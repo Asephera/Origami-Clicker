@@ -10,6 +10,13 @@
 [ext_resource type="AudioStream" uid="uid://bls6x1quoehpi" path="res://assets/sounds/barr sounds-03.mp3" id="8_qdtbm"]
 [ext_resource type="AudioStream" uid="uid://xw48uwf7iu32" path="res://assets/sounds/barr sounds-04.mp3" id="9_v6g4i"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x4vud"]
+bg_color = Color(0, 0.67706716, 0.7495802, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_addrw"]
 bg_color = Color(0.6, 0.036000002, 0.036000002, 1)
 corner_radius_top_left = 31
@@ -112,9 +119,11 @@ offset_transform_visual_only = false
 theme = ExtResource("7_i36gu")
 theme_override_constants/align_to_largest_stylebox = 8
 theme_override_font_sizes/font_size = 106
+theme_override_styles/normal = SubResource("StyleBoxFlat_x4vud")
 text = "Shop"
 
 [node name="UpgradeMenu" type="MarginContainer" parent="." unique_id=1104549992]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -126,7 +135,7 @@ shopkeep_quips = Array[String](["Hey babeh, welcome in.", "BARR", "meow.  (?)", 
 
 [node name="ColorRect" type="ColorRect" parent="UpgradeMenu" unique_id=1108534914]
 layout_mode = 2
-color = Color(1, 0.6373142, 0.49017674, 1)
+color = Color(1, 0.6489438, 0.3515557, 1)
 
 [node name="TextureRect" type="TextureRect" parent="UpgradeMenu" unique_id=600234583]
 layout_mode = 2

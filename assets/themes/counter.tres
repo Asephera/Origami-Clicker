@@ -1,6 +1,19 @@
 [gd_resource type="Theme" format=3 uid="uid://bkdhtjpvqj8eb"]
 
+[ext_resource type="AudioStream" uid="uid://dqtlvaljnblfg" path="res://assets/sounds/select-01.mp3" id="1_5877s"]
 [ext_resource type="FontFile" uid="uid://dmyh6y36p3s4s" path="res://assets/fonts/ReenieBeanie.ttf" id="1_r2bo1"]
+[ext_resource type="AudioStream" uid="uid://d0ytvv8va1bp6" path="res://assets/sounds/select-02.mp3" id="2_p8f2n"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wk23g"]
+streams_count = 2
+stream_0/stream = ExtResource("1_5877s")
+stream_1/stream = ExtResource("2_p8f2n")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_addrw"]
+corner_radius_top_left = 31
+corner_radius_top_right = 31
+corner_radius_bottom_right = 31
+corner_radius_bottom_left = 31
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qdtbm"]
 bg_color = Color(0.90588236, 0.45490196, 0.23137255, 1)
@@ -25,6 +38,8 @@ corner_radius_bottom_left = 31
 
 [resource]
 default_font = ExtResource("1_r2bo1")
+Button/sounds/pressed_sound = SubResource("AudioStreamRandomizer_wk23g")
+Button/styles/disabled = SubResource("StyleBoxFlat_addrw")
 Button/styles/hover = SubResource("StyleBoxFlat_qdtbm")
 Button/styles/normal = SubResource("StyleBoxFlat_i36gu")
 Button/styles/pressed = SubResource("StyleBoxFlat_v6g4i")
