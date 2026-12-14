@@ -18,7 +18,7 @@ var fold_upgrages_purchased : int = 0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	update_counters_and_labels()
-	SignalBus.folded.connect(update_counters)
+	SignalBus.update_count.connect(update_counters)
 	upgrade_menu.visible = false
 
 func update_counters_and_labels() -> void:
