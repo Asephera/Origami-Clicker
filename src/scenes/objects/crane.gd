@@ -48,5 +48,5 @@ func die() -> void:
 	await get_tree().create_timer(0.5).timeout
 	sprite_2d.visible = false
 	await video_stream_player.finished
-	Global.every_crane.erase(self)
+	#Global.every_crane.erase(self)
 	queue_free()

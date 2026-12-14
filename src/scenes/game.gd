@@ -11,9 +11,10 @@ func _ready() -> void:
 	
 	SignalBus.fold.connect(click)
 	SignalBus.add_crane.connect(add_crane)
+	SignalBus.stop_all_music.connect(stop_music)
 	
 	if debug:
-		Global.num_of_cranes_made = 100000
+		Global.num_of_cranes_made = 500000
 
 func click() -> void:
 	Global.num_of_clicks += 1
@@ -29,3 +30,6 @@ func add_crane() -> void:
 
 func _on_background_music_finished() -> void:
 	background_music.play()
+
+func stop_music() -> void:
+	background_music.stop()

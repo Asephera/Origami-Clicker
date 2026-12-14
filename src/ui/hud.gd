@@ -1,9 +1,13 @@
 extends Control
 
-@onready var crane_counter: Label = $MarginContainer2/CraneCounter
-@onready var click_counter: Label = $MarginContainer2/ClickCounter
+@onready var crane_counter: Label = $GameUI/CraneCounter
+@onready var click_counter: Label = $GameUI/ClickCounter
 @onready var upgrade_menu: MarginContainer = $UpgradeMenu
 @onready var mouse_killer: MarginContainer = $MouseKiller
+@onready var game_ui: MarginContainer = $GameUI
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var credits: MarginContainer = $Credits
+@onready var credits_music: AudioStreamPlayer = $CreditsMusic
 
 # UPGRADE BUTTONS
 @onready var upgrade_crane_amount_button: Button = $UpgradeMenu/MarginContainer/VBoxContainer/UpgradeCraneAmount
@@ -64,6 +68,9 @@ func hide_shop() -> void:
 	upgrade_menu.visible = false
 	upgrade_menu.hide_tip_button()
 
+func hide_ui() -> void:
+	game_ui.visible = false
+
 func update_available_upgrades() -> void:
 	upgrade_crane_amount_button.disabled = false
 	double_fold_button.disabled = false
@@ -120,6 +127,7 @@ func _on_space_bar_fold_button_pressed() -> void:
 		Global.is_space_bar_unlocked = true
 		space_bar_fold_button.text = "space bar to fold (SOLD)"
 		space_bar_fold_button.disabled = true
+		update_counters_and_labels()
 
 func _on_right_click_fold_button_pressed() -> void:
 	if (Global.num_of_cranes_made >= right_click_unlock_cost && !Global.is_right_click_unlocked):
@@ -127,15 +135,28 @@ func _on_right_click_fold_button_pressed() -> void:
 		Global.is_right_click_unlocked = true
 		right_click_fold_button.text = "right click to fold (SOLD)"
 		right_click_fold_button.disabled = true
+		update_counters_and_labels()
 
 func _on_explode_everything_pressed() -> void:
 	if (Global.num_of_cranes_made >= explode_everything_cost):
 		mouse_killer.mouse_filter = 0
+		SignalBus.stop_all_music.emit()
 		video_stream_player.play()
 		await get_tree().create_timer(0.25).timeout
 		hide_shop()
+		hide_ui()
 		
 		await video_stream_player.finished
 		for crane in Global.every_crane:
 			crane.die()
 			await get_tree().create_timer(0.2).timeout
+		
+		show_credits()
+
+func show_credits() -> void:
+	animation_player.play("fade_in_background")
+	credits.visible = true
+	credits_music.play()
+
+func _on_new_game_button_pressed() -> void:
+	get_tree().reload_current_scene()
