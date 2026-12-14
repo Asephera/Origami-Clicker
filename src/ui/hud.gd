@@ -50,8 +50,10 @@ func update_counters_and_labels() -> void:
 func update_shop_labels() -> void:
 	upgrade_crane_amount_button.text = "x" + str(crane_upgrades_purchased + 2) + " cranes  (" + str(upgrade_crane_amount_cost) + ")"
 	double_fold_button.text = "x" + str(fold_upgrades_purchased + 1) + " extra folds  (" + str(upgrade_double_fold_amount_cost) + ")"
-	space_bar_fold_button.text = "space bar to fold (" +  str(space_bar_unlock_cost) + ")"
-	right_click_fold_button.text = "right click to fold (" + str(right_click_unlock_cost) + ")"
+	if (!Global.is_space_bar_unlocked):
+		space_bar_fold_button.text = "space bar to fold (" +  str(space_bar_unlock_cost) + ")"
+	if (!Global.is_right_click_unlocked):
+		right_click_fold_button.text = "right click to fold (" + str(right_click_unlock_cost) + ")"
 	explode_everything_button.text = "BLOW UP EVERYTHING (" + str(explode_everything_cost) + ")"
 
 func update_counters() -> void:
@@ -65,8 +67,10 @@ func hide_shop() -> void:
 func update_available_upgrades() -> void:
 	upgrade_crane_amount_button.disabled = false
 	double_fold_button.disabled = false
-	space_bar_fold_button.disabled = false
-	right_click_fold_button.disabled = false
+	if (!Global.is_space_bar_unlocked):
+		space_bar_fold_button.disabled = false
+	if (!Global.is_right_click_unlocked):
+		right_click_fold_button.disabled = false
 	
 	var crane_total = Global.num_of_cranes_made 
 	
@@ -107,6 +111,7 @@ func _on_double_fold_button_pressed() -> void:
 			Global.extra_fold_chance = 1.0
 		
 		fold_upgrades_purchased += 1
+		upgrade_double_fold_amount_cost += fold_upgrades_purchased * 10
 		update_counters_and_labels()
 
 func _on_space_bar_fold_button_pressed() -> void:

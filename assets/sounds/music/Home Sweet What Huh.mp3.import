@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://kdxj4ybpftxh"
+path="res://.godot/imported/Home Sweet What Huh.mp3-ea5175f486caef5d39edaf29aa07546f.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/music/Home Sweet What Huh.mp3"
+dest_files=["res://.godot/imported/Home Sweet What Huh.mp3-ea5175f486caef5d39edaf29aa07546f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

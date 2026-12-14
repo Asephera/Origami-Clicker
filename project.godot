@@ -127,4 +127,4 @@ rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
-environment/defaults/default_clear_color=Color(1, 0.93233335, 0.71000004, 1)
+environment/defaults/default_clear_color=Color(0.9999996, 0.9789273, 0.9066763, 1)

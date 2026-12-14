@@ -13,12 +13,28 @@
 [ext_resource type="VideoStream" uid="uid://pkacyd7l1376" path="res://assets/visuals/explosion_1.ogv" id="10_addrw"]
 [ext_resource type="Material" uid="uid://vcmptgrsbt11" path="res://assets/shaders/chromakey_black.tres" id="11_x4vud"]
 
+[sub_resource type="AudioStream" id="AudioStream_v6g4i"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x4vud"]
 bg_color = Color(0, 0.67706716, 0.7495802, 1)
 corner_radius_top_left = 32
 corner_radius_top_right = 32
 corner_radius_bottom_right = 32
 corner_radius_bottom_left = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c7xq3"]
+bg_color = Color(3.85046e-07, 0.42059645, 0.46636945, 1)
+corner_radius_top_left = 31
+corner_radius_top_right = 31
+corner_radius_bottom_right = 31
+corner_radius_bottom_left = 31
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eyjmv"]
+bg_color = Color(6.545782e-06, 0.8307441, 0.9159913, 1)
+corner_radius_top_left = 31
+corner_radius_top_right = 31
+corner_radius_bottom_right = 31
+corner_radius_bottom_left = 31
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_addrw"]
 bg_color = Color(0.6, 0.036000002, 0.036000002, 1)
@@ -122,9 +138,12 @@ offset_transform_position = Vector2(0, 38.97)
 offset_transform_scale = Vector2(0.525, 0.525)
 offset_transform_visual_only = false
 theme = ExtResource("7_i36gu")
+theme_override_sounds/pressed_sound = SubResource("AudioStream_v6g4i")
 theme_override_constants/align_to_largest_stylebox = 8
 theme_override_font_sizes/font_size = 106
 theme_override_styles/normal = SubResource("StyleBoxFlat_x4vud")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_c7xq3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eyjmv")
 text = "Shop"
 
 [node name="UpgradeMenu" type="MarginContainer" parent="." unique_id=1104549992]
@@ -140,7 +159,7 @@ shopkeep_quips = Array[String](["Hey babeh, welcome in.", "BARR", "meow.  (?)", 
 
 [node name="ColorRect" type="ColorRect" parent="UpgradeMenu" unique_id=1108534914]
 layout_mode = 2
-color = Color(1, 0.6489438, 0.3515557, 1)
+color = Color(1, 0.98039216, 0.90588236, 1)
 
 [node name="TextureRect" type="TextureRect" parent="UpgradeMenu" unique_id=600234583]
 layout_mode = 2
