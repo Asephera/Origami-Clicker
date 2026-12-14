@@ -4,6 +4,7 @@ extends MarginContainer
 @onready var crane_quip: Label = $MarginContainer3/CraneQuips
 @onready var tip_button: Button = $MarginContainer4/TipButton
 @onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
+@export var tip_cost : int = 1
 
 func _ready() -> void:
 	hide_tip_button()
@@ -20,4 +21,6 @@ func hide_tip_button() -> void:
 	tip_button.visible = false
 
 func _on_tip_button_pressed() -> void:
-	Global.num_of_cranes_made -= 1
+	if (Global.num_of_cranes_made >= tip_cost):
+		Global.num_of_cranes_made -= tip_cost
+	SignalBus.emit_signal("update_count")

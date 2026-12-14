@@ -2,6 +2,6 @@ extends Node
 
 signal win()
 signal fold
-signal folded
+signal update_count
 
 signal add_crane

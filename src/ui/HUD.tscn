@@ -122,7 +122,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("5_i36gu")
-shopkeep_quips = Array[String](["Hey babeh, welcome in.", "BARR", "meow.  (?)", "...", "I know where you live.", "bwahhshahah", "*growl*", "barr", "*whistling noises*", "buy something.", "buy something!!!", "BUY SOMETHING!", "pweeeaaseee buy something???", "spare change?"])
+shopkeep_quips = Array[String](["Hey babeh, welcome in.", "BARR", "meow.  (?)", "...", "I know where you live.", "bwahhshahah", "*growl*", "barr", "*whistling noises*", "buy something.", "buy something!!!", "BUY SOMETHING!", "pweeeaaseee buy something???", "spare change?", "I know there's more folds in a crane."])
 
 [node name="ColorRect" type="ColorRect" parent="UpgradeMenu" unique_id=1108534914]
 layout_mode = 2
