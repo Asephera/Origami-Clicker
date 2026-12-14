@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://biiajwfxloyii"]
+
+[ext_resource type="Texture2D" uid="uid://bjnkrc6ylelkn" path="res://assets/textures/origami crane downsizing.png" id="1_0eeh8"]
+[ext_resource type="Script" uid="uid://d2maj4i4s0ly3" path="res://src/scenes/objects/crane.gd" id="1_d7wn0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5bgfh"]
+size = Vector2(286, 288)
+
+[node name="Crane" type="Node2D" unique_id=263591314]
+script = ExtResource("1_d7wn0")
+force_multiplier = 10.0
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1499461965]
+collision_layer = 2
+mass = 0.068
+gravity_scale = 0.0
+linear_damp = 24.404
+angular_damp = 20.0
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=788382789]
+scale = Vector2(2, 2)
+texture = ExtResource("1_0eeh8")
+hframes = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=2117386531]
+shape = SubResource("RectangleShape2D_5bgfh")

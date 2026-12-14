@@ -1,19 +1,52 @@
 [gd_scene format=3 uid="uid://c8sb15q7xqh0g"]
 
-[ext_resource type="Texture2D" uid="uid://bjnkrc6ylelkn" path="res://assets/textures/origami crane downsizing.png" id="1_7bdat"]
 [ext_resource type="PackedScene" uid="uid://c321cn4w76qq1" path="res://src/ui/HUD.tscn" id="1_mmm3n"]
 [ext_resource type="Script" uid="uid://dhw6l6jbxleq7" path="res://src/scenes/game.gd" id="1_wk23g"]
+[ext_resource type="PackedScene" uid="uid://biiajwfxloyii" path="res://src/scenes/objects/crane.tscn" id="2_wk23g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wk23g"]
+size = Vector2(1648, 178)
 
 [node name="Game" type="Node2D" unique_id=757342208]
 script = ExtResource("1_wk23g")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=787120094]
-scale = Vector2(2, 2)
-texture = ExtResource("1_7bdat")
-hframes = 12
+[node name="Crane" parent="." unique_id=263591314 instance=ExtResource("2_wk23g")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2004680853]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Camera2D" unique_id=260764783]
 
 [node name="HUD" parent="Camera2D/CanvasLayer" unique_id=793820976 instance=ExtResource("1_mmm3n")]
+
+[node name="Walls" type="Node2D" parent="." unique_id=2035604984]
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="Walls" unique_id=224811943]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D3" unique_id=914821611]
+position = Vector2(-852, 0)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_wk23g")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="Walls" unique_id=1810810332]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D2" unique_id=378280622]
+position = Vector2(0, -545)
+shape = SubResource("RectangleShape2D_wk23g")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Walls" unique_id=1275311005]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D" unique_id=1817760863]
+position = Vector2(0, 547)
+shape = SubResource("RectangleShape2D_wk23g")
+
+[node name="StaticBody2D4" type="StaticBody2D" parent="Walls" unique_id=1168257929]
+rotation = -3.1415927
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/StaticBody2D4" unique_id=1876535932]
+position = Vector2(-847, -7.404709e-05)
+rotation = -1.5707964
+shape = SubResource("RectangleShape2D_wk23g")

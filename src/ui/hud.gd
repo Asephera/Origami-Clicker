@@ -9,5 +9,5 @@ func _ready() -> void:
 	SignalBus.folded.connect(update_counters)
 
 func update_counters() -> void:
-	crane_counter.text = str(Global.num_of_cranes) + " cranes"
+	crane_counter.text = str(Global.num_of_cranes_made) + " cranes"
 	click_counter.text = str(Global.num_of_clicks) + " clicks"
